@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I LOVE YOU</title>
+  <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Short+Stack&amp;family=Homemade+Apple&amp;display=swap'>
+  <link rel="stylesheet" href="card.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<style>
+  body {
+      margin: 0;
+      overflow: hidden;
+ 
+    }
+
+    video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      z-index: -1;
+    }
+    
+    content {
+      z-index: 1;
+    }
+
+    
+  </style>
+</head>
+<body>
+ <!-- BACKGROUND VIDEO -->
+  <video autoplay loop muted>
+    <source src="video/1.mp4" type="video/mp4">
+  </video>
+
+  <!-- AUDIO -->
+  <audio id="bg-music" loop>
+    <source src="video/2.mp3" type="audio/mp3">
+  </audio>
+  
+  <div class="content">
+    <h1></h1>
+    
+  </div>
+</body>
+</style>
+<body>
+    
+
+  <div class="paper image">
+    <p>I am looking for </p>
+    <img src="gambar/4.jpg" />
+  </div>
+
+  <div class="paper image">
+    <p>Girl you are what</p>
+    <img src="gambar/3 .jpg" />
+  </div>
+  <div class="paper image">
+    <p>Like a brightest</p>
+    <img src="gambar/2 .jpg" />
+  </div>
+  <div class="paper image">
+    <p>Like cool breze</p>
+    <img src="gambar/1 .jpg" />
+  </div>
+
+ 
+
+  <script src="card.js"></script>
+  <script>
+    const music = document.getElementById("bg-music");
+
+    function enableMusic() {
+      music.play().catch(e => console.log("Autoplay diblokir:", e));
+      document.removeEventListener("touchstart", enableMusic);
+      document.removeEventListener("click", enableMusic);
+    }
+
+    // musik aktif saat user tap pertama kali di layar/kartu
+    document.addEventListener("touchstart", enableMusic, { once: true });
+    document.addEventListener("click", enableMusic, { once: true });
+  </script>
+</body>
+</html>
